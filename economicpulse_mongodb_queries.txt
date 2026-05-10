@@ -1,0 +1,54 @@
+QUERY 1 - Find all policy documents
+{ "doc_type": "policy" }
+
+Simple Equality Filter , pass a JSON FILTER OBJECT 
+
+QUERY 2 - Positive sentiment documents
+{ "sentiment_score": { "$gt": 0.1 } }
+
+GREATER THAN COMPARISON OPERATOR
+
+QUERY 3 - Documents mentioning New York Metro
+{ "regions_mentioned": "New York Metro" }
+
+ARRAY FIELD SEARCH
+
+QUERY 4 - Interest rate hold decisions
+{ "interest_rate_decision.action": "hold" }
+
+DEMONSTRATES DOT NOTATION FOR QUERYING NESTED SUBDOCS
+
+QUERY 5 - Negative sentiment news (news_articles collection)
+{ "sentiment_score": { "$lt": 0 } }
+
+LESSER THAN OPERATOR 
+
+QUERY 6 - Positive outlook news (news_articles collection)
+{ "economic_outlook": "positive" }
+
+SIMPLE EQUALITY FILTER ON THE ECONOMIC OUTLOOK FIELD
+
+QUERY 7 - Highly cited papers (research_papers collection)
+{ "citations_count": { "$gt": 10 } }
+
+FILTERS FOR PAPERS>10 CITATIONS
+
+QUERY 8 - Papers studying New York Metro (research_papers collection)
+{ "regions_studied": "New York Metro" }
+
+DEMONSTRATING ARRAY FIELD SEARCH AGAIN
+
+QUERY 9 - Multi-condition query (policy_documents collection)
+{ "doc_type": "policy", "sentiment_score": { "$gt": 0 }, "economic_outlook": "neutral" }
+
+MULTI CONDITION QUERY , 3 CONDITIONS AT ONCE 
+
+QUERY 10 - AGGREGATE (policy_documents > Aggregations tab > $group stage)
+{
+  "_id": "$economic_outlook",
+  "total_documents": { "$sum": 1 },
+  "avg_sentiment": { "$avg": "$sentiment_score" }
+
+}
+
+AGGREGATE QUERY, USES DOLLAR GROUP STAGE TO GROUP ALL POLICY DOCS BY THEIR ECONOMIC OUTLOOK FIELD, FOR EACH GROUP --> TOTAL DOCS AND AVG SENTIMENT 
