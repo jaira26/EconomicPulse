@@ -137,15 +137,13 @@ For MongoDB setup, create a free cluster on [MongoDB Atlas](https://www.mongodb.
 
 ---
 
-## Team
+## Author
 
-| Name | Role |
-|---|---|
-| Jairaghavendra Sridhar | Database Design, MySQL Implementation, Python Analytics |
-| Raj Mehta | MongoDB Design, Data Modeling, Documentation |
+**Jairaghavendra Sridhar**
+MS Data Analytics Engineering, Northeastern University
+[LinkedIn](https://linkedin.com/in/jairaghavendrasridhar26) | [GitHub](https://github.com/jaira26)
 
-**Course:** IE6700 - Data Management for Analytics
-**Institution:** Northeastern University, Boston MA
+**Course:** IE6700 - Data Management for Analytics, Northeastern University
 
 ---
 
